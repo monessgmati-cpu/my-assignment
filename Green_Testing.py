@@ -1,91 +1,70 @@
 def is_valid_email(email):
 
     # Check if email empty
-
     if not isinstance(email, str) or email == "":
-        return false
+        return False
 
     # check spaces
-
-    if any (char.isspace()for char in email):
-    return false
+    if any(char.isspace() for char in email):
+        return False
 
     # check symbol
+    if email.count("@") != 1:
+        return False
 
-    if email.count("@") !=1 :
-        return false
+    # split email into two parts
+    username, domain = email.split("@")
 
-       # split email into two parts
+    # check username
+    if username == "":
+        return False
 
-       username, domain = email.split("@")
+    # check domain
+    if domain == "":
+        return False
 
-       # check username 
+    # check domain dot
+    if "." not in domain:
+        return False
 
-       if username == "":
-        return false
+    # check username dots
+    if username.startswith(".") or username.endswith("."):
+        return False
 
-        # check domain 
+    if ".." in username:
+        return False
 
-       if domain == "":
-        return false
+    if ".." in domain:
+        return False
 
-        # check domain dot 
+    # check domain label
+    labels = domain.split(".")
+    for label in labels:
+        if label == "":
+            return False
+        if label.startswith("_") or label.endswith("_"):
+            return False
 
-       if "." not  in domain :
-        return false
+    # check allowed characters
+    allowed = (
+        "abcdefghijklmnopqrstuvwxyz"
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        "0123456789._%+-"
+    )
 
-        # check username dots
-        if username.startwith (".") or username.endswith("."):
-            return false
+    for char in username:
+        if char not in allowed:
+            return False
 
+    # check domain allowed characters
+    domain_allowed = (
+        "abcdefghijklmnopqrstuvwxyz"
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        "0123456789.-"
+    )
 
-            if ".." in username:
-                return false
+    for char in domain:
+        if char not in domain_allowed:
+            return False
 
-            if ("..") in domain:
-                return false
-
-            # check domain label 
-            label = domain.split(".")
-            for lable in lables:
-                if label == "":
-                    return false
-                if lable.startwith("_") or label.endswith ("_"):
-                    return false 
-
-        # check allowed characters 
-
-        allowed = 
-        (
-           "abcdefghijklmnopqrstuvwxyz"
-           "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-           "0123456789._%+-"
-    
-        )
-
-        for char in username:
-            if char not in allowed:
-                return false
-
-       
-         # check  domain_allowed characters 
-        
-        domain_allowed = 
-        (
-           "abcdefghijklmnopqrstuvwxyz"
-           "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-           "0123456789.-"
-    
-        )
-
-        for char in domain:
-            if char not in domain_allowed:
-                return false
-
-
-        return true  
-
-
-
-        
-
+    return True
