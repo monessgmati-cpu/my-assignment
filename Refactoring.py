@@ -1,4 +1,3 @@
-
 # Check username characters
 
 def valid_username(username):
@@ -84,7 +83,7 @@ def is_valid_email(email):
         return False
 
     # Split email
-    
+
     username, domain = email.split("@")
 
     # Validate both parts
